@@ -81,11 +81,7 @@
   .bigin input::-webkit-outer-spin-button,.bigin input::-webkit-inner-spin-button{-webkit-appearance:none}
   .bigin input[type=number]{-moz-appearance:textfield}
   .bigin .unit{font-family:'Oxanium';font-size:17px;color:var(--txt-dim);font-weight:600;width:80px}
-  .conv{font-size:12px;color:var(--txt-mute);text-align:center;margin-bottom:12px;min-height:18px}
-  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--line);outline:none;margin:6px 0 2px}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--green);cursor:pointer;border:5px solid var(--bg);box-shadow:0 0 0 1px var(--green)}
-  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--green);cursor:pointer;border:5px solid var(--bg)}
-  .range-ends{display:flex;justify-content:space-between;font-size:10.5px;color:var(--txt-mute);font-family:'Oxanium';margin-bottom:12px}
+  .conv{font-size:12px;color:var(--txt-mute);text-align:center;margin-bottom:14px;min-height:18px}
   .chips{display:flex;gap:6px}
   .chip{
     flex:1;font-size:12px;font-weight:600;color:var(--txt-dim);background:var(--bg);
@@ -133,19 +129,6 @@
   summary .arrow{color:var(--txt-mute);transition:transform .2s;font-size:12px}
   details[open] summary .arrow{transform:rotate(180deg)}
   .dbody{padding:0 16px 16px;border-top:1px solid var(--line);padding-top:14px}
-
-  /* tabela */
-  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
-  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:430px}
-  thead th{color:var(--txt-mute);font-family:'Oxanium';font-weight:600;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:9px 8px;border-bottom:1px solid var(--line)}
-  thead th:first-child{text-align:left;padding-left:0}
-  tbody td{padding:9px 8px;text-align:right;border-bottom:1px solid rgba(39,39,42,.6);font-family:'Oxanium';font-weight:600;color:var(--txt);white-space:nowrap}
-  tbody td:first-child{text-align:left;color:var(--txt-dim);padding-left:0}
-  tbody td.gr{color:var(--green);font-weight:800}
-  tbody tr.cur td{background:var(--green-soft)}
-  .stepseg{display:flex;gap:6px;margin-bottom:12px}
-  .stepseg button{flex:1;font-family:'Oxanium';font-size:13px;font-weight:700;color:var(--txt-dim);background:var(--bg);border:1px solid var(--line);border-radius:9px;min-height:40px;cursor:pointer}
-  .stepseg button.on{background:var(--green-soft);border-color:var(--green);color:var(--green)}
 
   /* ajustes */
   .adj{display:flex;flex-direction:column;gap:12px}
@@ -213,8 +196,6 @@
         <span class="unit" id="unitIn">kWh/mês</span>
       </div>
       <div class="conv" id="convLine"></div>
-      <input id="slider" type="range" min="30" max="3000" step="10" value="240">
-      <div class="range-ends"><span>30</span><span>3.000 kWh</span></div>
       <div class="chips" id="chipsLig">
         <button class="chip" data-min="30">Monofásico<small>mín. 30 kWh</small></button>
         <button class="chip on" data-min="50">Bifásico<small>mín. 50 kWh</small></button>
@@ -244,26 +225,8 @@
     </div>
   </section>
 
-  <!-- TABELA -->
+  <!-- AJUSTES -->
   <section>
-    <details id="detTbl">
-      <summary>Tabela por faixa de consumo <span class="arrow">▼</span></summary>
-      <div class="dbody">
-        <div class="stepseg" id="stepSeg">
-          <button data-step="50" class="on">Passo 50</button>
-          <button data-step="100">Passo 100</button>
-          <button data-step="250">Passo 250</button>
-        </div>
-        <div class="tblwrap">
-          <table>
-            <thead><tr><th>Faixa (kWh)</th><th>Conta hoje</th><th>Com a Exa</th><th>Econ./mês</th><th>Econ./ano</th></tr></thead>
-            <tbody id="tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </details>
-
-    <!-- AJUSTES -->
     <details>
       <summary>Ajustes <span class="arrow">▼</span></summary>
       <div class="dbody adj">
@@ -308,7 +271,7 @@ const LS_KEY = 'exa-calc-v1';
 
 const $ = id => document.getElementById(id);
 const state = {
-  plano:'direto', cmin:50, modo:'kwh', kwh:240, step:50,
+  plano:'direto', cmin:50, modo:'kwh', kwh:240,
   ...DEFAULTS
 };
 
@@ -360,31 +323,11 @@ function render(){
   } else {
     $('convLine').textContent = '≈ ' + Math.round(state.kwh).toLocaleString('pt-BR') + ' kWh/mês na tarifa atual';
   }
-  buildTable();
-}
-
-/* ---------- tabela ---------- */
-function buildTable(){
-  const tb = $('tbody');
-  let html = '';
-  let lo = 100;
-  const LIMIT = 3000;
-  while(lo < LIMIT){
-    const hi = Math.min(LIMIT, lo + state.step);
-    const r = calc(hi);
-    const cur = state.kwh > lo && state.kwh <= hi;
-    html += `<tr${cur?' class="cur"':''}><td>${lo.toLocaleString('pt-BR')}–${hi.toLocaleString('pt-BR')}</td>`+
-      `<td>${brl(r.conta)}</td><td class="gr">${brl(r.comExa)}</td>`+
-      `<td>${brl(r.econ)}</td><td class="gr">${brl(r.ano)}</td></tr>`;
-    lo = hi;
-  }
-  tb.innerHTML = html;
 }
 
 /* ---------- entrada ---------- */
-function setKwh(v, fromSlider){
+function setKwh(v){
   state.kwh = Math.max(0, v||0);
-  if(!fromSlider) $('slider').value = Math.min(3000, Math.max(30, state.kwh));
   render();
 }
 function syncInput(){
@@ -405,11 +348,6 @@ $('valorIn').addEventListener('input', e=>{
   if(state.modo==='kwh') setKwh(v);
   else setKwh(state.tarifa>0 ? v/state.tarifa : 0);
 });
-$('slider').addEventListener('input', e=>{
-  setKwh(+e.target.value, true);
-  syncInput();
-});
-
 $('modeKwh').addEventListener('click', ()=>{ state.modo='kwh'; toggleMode(); });
 $('modeReais').addEventListener('click', ()=>{ state.modo='reais'; toggleMode(); });
 function toggleMode(){
@@ -430,13 +368,6 @@ document.querySelectorAll('#segPlano button').forEach(b=>b.addEventListener('cli
   state.plano = b.dataset.plano;
   document.querySelectorAll('#segPlano button').forEach(x=>x.classList.toggle('on', x===b));
   persist(); render();
-}));
-
-/* passo tabela */
-document.querySelectorAll('#stepSeg button').forEach(b=>b.addEventListener('click', ()=>{
-  state.step = +b.dataset.step;
-  document.querySelectorAll('#stepSeg button').forEach(x=>x.classList.toggle('on', x===b));
-  buildTable();
 }));
 
 /* ---------- ajustes ---------- */
