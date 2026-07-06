@@ -1,4 +1,4 @@
-const CACHE = 'exa-calc-v2';
+const CACHE = 'exa-calc-v3';
 const SHELL = [
   '.',
   'index.html',

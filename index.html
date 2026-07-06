@@ -92,30 +92,55 @@
   .chip.on{background:var(--green-soft);border-color:var(--green);color:var(--green)}
   .chip.on small{color:var(--green);opacity:.8}
 
-  /* ---------- resultado ---------- */
-  .hero-res{
-    background:linear-gradient(160deg,#0F2417,#0B1710);
-    border:1px solid var(--green-hover);border-radius:16px;padding:20px 16px;text-align:center;
+  /* ---------- cartão de resultado ---------- */
+  .rescard{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
   }
-  .hero-res .k{font-size:11px;font-weight:700;color:var(--green-light);letter-spacing:.14em;text-transform:uppercase}
-  .hero-res .big{font-family:'Oxanium';font-weight:800;font-size:46px;letter-spacing:-1px;color:var(--green);line-height:1.1;margin-top:6px}
-  .hero-res .pct{
+  .reshead{
+    display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);
+  }
+  .reshead svg{width:20px;height:20px;flex:none}
+  .reshead .t{font-family:'Oxanium';font-size:13px;font-weight:700;color:var(--txt)}
+  .reshead .t b{color:var(--green)}
+  .reshead .badge{
+    margin-left:auto;font-family:'Oxanium';font-size:11px;font-weight:700;color:var(--green);
+    background:var(--green-soft);border:1px solid var(--green-hover);border-radius:7px;padding:3px 9px;white-space:nowrap;
+  }
+  .cmp{padding:18px 18px 4px;display:flex;flex-direction:column;gap:14px}
+  .cmprow .toprow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .cmprow .clbl{font-size:12px;font-weight:600;color:var(--txt-dim)}
+  .cmprow .cval{font-family:'Oxanium';font-size:20px;font-weight:800;letter-spacing:-.4px;color:var(--txt-dim)}
+  .cmprow.exa .clbl{color:var(--green-light)}
+  .cmprow.exa .cval{color:var(--green);font-size:24px}
+  .track{height:14px;border-radius:7px;background:var(--bg);overflow:hidden}
+  .fill{height:100%;border-radius:7px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .fill.a{background:#3F3F46}
+  .fill.b{background:linear-gradient(90deg,var(--green-hover),var(--green))}
+  .resmain{
+    margin:18px;margin-bottom:14px;text-align:center;
+    background:var(--green-deep);border:1px solid var(--green-hover);border-radius:16px;padding:18px 14px;
+  }
+  .resmain .k{font-size:11px;font-weight:700;color:var(--green-light);letter-spacing:.16em;text-transform:uppercase}
+  .resmain .big{font-family:'Oxanium';font-weight:800;font-size:48px;letter-spacing:-1.5px;color:var(--green);line-height:1.1;margin-top:4px}
+  .resmain .big .per{font-size:20px;font-weight:700;color:var(--green-light);letter-spacing:0}
+  .resmain .pct{
     display:inline-block;font-family:'Oxanium';font-size:13px;font-weight:700;color:#111;
     background:var(--amber);border-radius:8px;padding:4px 12px;margin-top:10px;
   }
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-  .mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-  .mini .k{font-size:10.5px;font-weight:700;color:var(--txt-mute);letter-spacing:.08em;text-transform:uppercase}
-  .mini .v{font-family:'Oxanium';font-weight:800;font-size:24px;margin-top:4px;letter-spacing:-.5px}
-  .mini .v.gr{color:var(--green)}
-  .bars{display:flex;align-items:flex-end;gap:18px;height:110px;margin-top:14px;padding:0 24px}
-  .bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
-  .bar{width:100%;max-width:110px;border-radius:8px 8px 0 0;transition:height .5s cubic-bezier(.2,.8,.2,1);position:relative}
-  .bar.a{background:#3F3F46}
-  .bar.b{background:var(--green)}
-  .bar .tag{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-family:'Oxanium';font-size:12px;font-weight:700;color:var(--txt-dim);white-space:nowrap}
-  .bar.b .tag{color:var(--green)}
-  .blbl{font-size:11px;color:var(--txt-mute);font-weight:600}
+  .resyears{display:flex;border-top:1px solid var(--line)}
+  .resyears>div{
+    flex:1;text-align:center;padding:13px 8px;
+  }
+  .resyears>div+div{border-left:1px solid var(--line)}
+  .resyears .yv{font-family:'Oxanium';font-size:21px;font-weight:800;letter-spacing:-.4px;color:var(--green)}
+  .resyears .yk{font-size:10.5px;font-weight:600;color:var(--txt-mute);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+  .resfoot{
+    background:var(--card2);border-top:1px solid var(--line);
+    padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:11.5px;color:var(--txt-dim);font-weight:500;
+  }
+  .resfoot b{font-family:'Oxanium';color:var(--txt);font-weight:700}
+  .resfoot b span{color:var(--green)}
 
   /* ---------- details / accordions ---------- */
   details{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -206,21 +231,35 @@
 
   <!-- RESULTADO -->
   <section>
-    <div class="hero-res">
-      <div class="k">Economia por mês</div>
-      <div class="big num" id="econMes">R$ 0</div>
-      <span class="pct" id="econPct">0% da conta</span>
-    </div>
-    <div class="grid2">
-      <div class="mini"><div class="k">Conta hoje</div><div class="v" id="contaHoje">R$ 0</div></div>
-      <div class="mini"><div class="k">Com a Exa</div><div class="v gr" id="comExa">R$ 0</div></div>
-      <div class="mini"><div class="k">Economia por ano</div><div class="v gr" id="econAno">R$ 0</div></div>
-      <div class="mini"><div class="k">Em 5 anos</div><div class="v gr" id="econ5">R$ 0</div></div>
-    </div>
-    <div class="card" style="margin-top:10px">
-      <div class="bars">
-        <div class="bcol"><div class="bar a" id="barA" style="height:92%"><span class="tag" id="barATag"></span></div><div class="blbl">Hoje</div></div>
-        <div class="bcol"><div class="bar b" id="barB" style="height:70%"><span class="tag" id="barBTag"></span></div><div class="blbl">Com a Exa</div></div>
+    <div class="rescard">
+      <div class="reshead">
+        <svg><use href="#logo-exa"/></svg>
+        <span class="t">Simulação · <b id="resPlano">Plano Direto</b></span>
+        <span class="badge" id="resBadge">15% de desconto</span>
+      </div>
+      <div class="cmp">
+        <div class="cmprow">
+          <div class="toprow"><span class="clbl">Conta de luz hoje</span><span class="cval" id="contaHoje">R$ 0</span></div>
+          <div class="track"><div class="fill a" id="fillA" style="width:100%"></div></div>
+        </div>
+        <div class="cmprow exa">
+          <div class="toprow"><span class="clbl">Com a Exa</span><span class="cval" id="comExa">R$ 0</span></div>
+          <div class="track"><div class="fill b" id="fillB" style="width:70%"></div></div>
+        </div>
+      </div>
+      <div class="resmain">
+        <div class="k">Você economiza</div>
+        <div class="big num"><span id="econMes">R$ 0</span><span class="per">/mês</span></div>
+        <br>
+        <span class="pct" id="econPct">0% da conta</span>
+      </div>
+      <div class="resyears">
+        <div><div class="yv" id="econAno">R$ 0</div><div class="yk">em 1 ano</div></div>
+        <div><div class="yv" id="econ5">R$ 0</div><div class="yk">em 5 anos</div></div>
+      </div>
+      <div class="resfoot">
+        <b>exa<span>energia</span></b>
+        <span>(34) 98442-2471 · simulação sem compromisso</span>
       </div>
     </div>
   </section>
@@ -311,12 +350,17 @@ function render(){
   $('comExa').textContent = brl(r.comExa);
   $('econAno').textContent = brl(r.ano);
   $('econ5').textContent = brl(r.ano*5);
-  /* barras */
+  /* cartão: plano + barras */
+  if(state.plano==='direto'){
+    $('resPlano').textContent = 'Plano Direto';
+    $('resBadge').textContent = state.descD.toLocaleString('pt-BR') + '% de desconto';
+  } else {
+    $('resPlano').textContent = 'Plano Fixo';
+    $('resBadge').textContent = 'preço travado 12 meses';
+  }
   const max = Math.max(r.conta, 1);
-  $('barA').style.height = '92%';
-  $('barB').style.height = Math.max(10, r.comExa/max*92) + '%';
-  $('barATag').textContent = brl(r.conta);
-  $('barBTag').textContent = brl(r.comExa);
+  $('fillA').style.width = '100%';
+  $('fillB').style.width = Math.max(8, r.comExa/max*100) + '%';
   /* conversão */
   if(state.modo==='kwh'){
     $('convLine').textContent = '≈ ' + brl(r.conta) + ' de conta hoje';
