@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>Calculadora Exa</title>
+<meta name="description" content="Calculadora comercial Exa Energia — simule a economia na conta de luz.">
+<meta name="theme-color" content="#0A0A0C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Calc Exa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0A0C;
+    --card:#18181B;
+    --card2:#1F1F23;
+    --line:#27272A;
+    --green:#22C55E;
+    --green-hover:#16A34A;
+    --green-light:#86EFAC;
+    --green-deep:#052E13;
+    --green-soft:rgba(34,197,94,.12);
+    --txt:#FAFAFA;
+    --txt-dim:#A1A1AA;
+    --txt-mute:#71717A;
+    --amber:#FACC15;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-top:env(safe-area-inset-top);
+    padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px}
+  h1,h2,h3,.num{font-family:'Oxanium','Inter',sans-serif}
+
+  /* ---------- header ---------- */
+  header{padding:18px 0 6px}
+  .brandrow{display:flex;align-items:center;gap:10px}
+  .brandrow svg{width:30px;height:30px;flex:none}
+  .brandrow .name{font-family:'Oxanium';font-weight:800;font-size:20px;letter-spacing:-.3px}
+  .brandrow .name span{color:var(--green)}
+  .brandrow .tag{margin-left:auto;font-size:11px;color:var(--txt-mute);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+
+  section{margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+
+  /* ---------- segmented plano ---------- */
+  .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+  .seg button{
+    flex:1;font-family:'Oxanium';font-size:15px;font-weight:700;color:var(--txt-dim);
+    background:none;border:none;border-radius:10px;min-height:46px;cursor:pointer;transition:.15s;
+  }
+  .seg button small{display:block;font-family:'Inter';font-size:10.5px;font-weight:600;color:var(--txt-mute);margin-top:1px}
+  .seg button.on{background:var(--green);color:#04120A}
+  .seg button.on small{color:#04120A;opacity:.75}
+
+  /* ---------- entrada ---------- */
+  .lbl{font-size:11px;font-weight:700;color:var(--txt-mute);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+  .modetog{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px}
+  .modetog button{font-size:11px;font-weight:700;color:var(--txt-mute);background:none;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;letter-spacing:0;text-transform:none}
+  .modetog button.on{background:var(--card2);color:var(--green)}
+  .bigin{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:8px 0 4px}
+  .bigin input{
+    background:none;border:none;outline:none;color:var(--txt);
+    font-family:'Oxanium';font-size:52px;font-weight:800;letter-spacing:-1px;
+    width:210px;text-align:right;caret-color:var(--green);
+  }
+  .bigin input::-webkit-outer-spin-button,.bigin input::-webkit-inner-spin-button{-webkit-appearance:none}
+  .bigin input[type=number]{-moz-appearance:textfield}
+  .bigin .unit{font-family:'Oxanium';font-size:17px;color:var(--txt-dim);font-weight:600;width:80px}
+  .conv{font-size:12px;color:var(--txt-mute);text-align:center;margin-bottom:12px;min-height:18px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--line);outline:none;margin:6px 0 2px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--green);cursor:pointer;border:5px solid var(--bg);box-shadow:0 0 0 1px var(--green)}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--green);cursor:pointer;border:5px solid var(--bg)}
+  .range-ends{display:flex;justify-content:space-between;font-size:10.5px;color:var(--txt-mute);font-family:'Oxanium';margin-bottom:12px}
+  .chips{display:flex;gap:6px}
+  .chip{
+    flex:1;font-size:12px;font-weight:600;color:var(--txt-dim);background:var(--bg);
+    border:1px solid var(--line);border-radius:10px;min-height:44px;cursor:pointer;transition:.15s;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;
+  }
+  .chip small{font-size:10px;color:var(--txt-mute);font-weight:600}
+  .chip.on{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+  .chip.on small{color:var(--green);opacity:.8}
+
+  /* ---------- resultado ---------- */
+  .hero-res{
+    background:linear-gradient(160deg,#0F2417,#0B1710);
+    border:1px solid var(--green-hover);border-radius:16px;padding:20px 16px;text-align:center;
+  }
+  .hero-res .k{font-size:11px;font-weight:700;color:var(--green-light);letter-spacing:.14em;text-transform:uppercase}
+  .hero-res .big{font-family:'Oxanium';font-weight:800;font-size:46px;letter-spacing:-1px;color:var(--green);line-height:1.1;margin-top:6px}
+  .hero-res .pct{
+    display:inline-block;font-family:'Oxanium';font-size:13px;font-weight:700;color:#111;
+    background:var(--amber);border-radius:8px;padding:4px 12px;margin-top:10px;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .mini .k{font-size:10.5px;font-weight:700;color:var(--txt-mute);letter-spacing:.08em;text-transform:uppercase}
+  .mini .v{font-family:'Oxanium';font-weight:800;font-size:24px;margin-top:4px;letter-spacing:-.5px}
+  .mini .v.gr{color:var(--green)}
+  .bars{display:flex;align-items:flex-end;gap:18px;height:110px;margin-top:14px;padding:0 24px}
+  .bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+  .bar{width:100%;max-width:110px;border-radius:8px 8px 0 0;transition:height .5s cubic-bezier(.2,.8,.2,1);position:relative}
+  .bar.a{background:#3F3F46}
+  .bar.b{background:var(--green)}
+  .bar .tag{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-family:'Oxanium';font-size:12px;font-weight:700;color:var(--txt-dim);white-space:nowrap}
+  .bar.b .tag{color:var(--green)}
+  .blbl{font-size:11px;color:var(--txt-mute);font-weight:600}
+
+  /* ---------- details / accordions ---------- */
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  details+details{margin-top:10px}
+  summary{
+    list-style:none;display:flex;align-items:center;justify-content:space-between;
+    padding:15px 16px;cursor:pointer;font-family:'Oxanium';font-size:14px;font-weight:700;color:var(--txt);
+    min-height:52px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .arrow{color:var(--txt-mute);transition:transform .2s;font-size:12px}
+  details[open] summary .arrow{transform:rotate(180deg)}
+  .dbody{padding:0 16px 16px;border-top:1px solid var(--line);padding-top:14px}
+
+  /* tabela */
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:430px}
+  thead th{color:var(--txt-mute);font-family:'Oxanium';font-weight:600;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:9px 8px;border-bottom:1px solid var(--line)}
+  thead th:first-child{text-align:left;padding-left:0}
+  tbody td{padding:9px 8px;text-align:right;border-bottom:1px solid rgba(39,39,42,.6);font-family:'Oxanium';font-weight:600;color:var(--txt);white-space:nowrap}
+  tbody td:first-child{text-align:left;color:var(--txt-dim);padding-left:0}
+  tbody td.gr{color:var(--green);font-weight:800}
+  tbody tr.cur td{background:var(--green-soft)}
+  .stepseg{display:flex;gap:6px;margin-bottom:12px}
+  .stepseg button{flex:1;font-family:'Oxanium';font-size:13px;font-weight:700;color:var(--txt-dim);background:var(--bg);border:1px solid var(--line);border-radius:9px;min-height:40px;cursor:pointer}
+  .stepseg button.on{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+
+  /* ajustes */
+  .adj{display:flex;flex-direction:column;gap:12px}
+  .adj .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .adj label{font-size:13px;color:var(--txt-dim);font-weight:500}
+  .adj label small{display:block;font-size:10.5px;color:var(--txt-mute)}
+  .adj .ip{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:46px;width:132px;flex:none}
+  .adj .ip:focus-within{border-color:var(--green)}
+  .adj .ip span{font-family:'Oxanium';color:var(--txt-mute);font-size:12px;font-weight:600}
+  .adj input{flex:1;min-width:0;background:none;border:none;outline:none;color:var(--txt);font-family:'Oxanium';font-size:17px;font-weight:700;text-align:right}
+  .adj input::-webkit-outer-spin-button,.adj input::-webkit-inner-spin-button{-webkit-appearance:none}
+  .adj input[type=number]{-moz-appearance:textfield}
+  .resetbtn{font-size:12px;font-weight:600;color:var(--txt-dim);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 14px;cursor:pointer;align-self:flex-start}
+
+  footer{margin-top:22px;color:var(--txt-mute);font-size:11px;line-height:1.6;text-align:center;padding:0 8px}
+
+  @media(min-width:520px){
+    .bigin input{width:260px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="exaGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22C55E"/><stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <symbol id="logo-exa" viewBox="0 0 1024 1024">
+      <path fill="url(#exaGreen)" d="m 486.20818,3.386971 c 57.01536,-6.728253 121.08584,5.1712259 175.76824,20.872518 63.26318,18.165278 124.1615,48.799405 175.76824,89.858681 273.69244,217.75474 235.98234,663.09988 -62.56155,838.8477 -60.77144,35.77495 -129.24985,60.50643 -199.60125,68.06643 C 419.41864,1037.8139 261.32343,984.23411 149.61084,872.5078 -6.0819988,716.79563 -42.40376,460.63866 63.597896,267.71212 91.567994,216.80596 126.38978,169.83418 170.4212,131.51708 261.72085,52.065956 368.27663,17.303572 486.20818,3.386971 m 2.97913,51.065272 C 360.94354,71.293077 245.95743,114.95779 159.81254,217.06055 125.19246,258.09384 97.825056,306.39148 80.139486,357.09725 -30.360648,673.90997 237.97963,1011.666 572.60274,970.02675 687.01657,955.78951 789.51566,897.10817 862.19995,812.58864 922.45823,742.51847 962.22458,654.68954 971.29935,559.70353 992.89337,333.67782 847.19446,122.94267 626.22696,67.708353 583.18696,56.949834 533.51456,48.631263 489.18731,54.452243 M 757.30836,419.66683 C 860.30914,449.3993 830.34781,567.58217 788.00762,634.19114 716.20958,747.14186 580.13902,848.11056 444.50045,865.73027 349.10806,878.12202 248.35501,830.36993 268.73223,720.59676 153.20456,692.89742 185.60785,554.07149 230.1943,482.23642 308.78654,355.61313 452.67637,248.94199 599.41485,217.68832 c 81.79123,-17.42076 182.92201,-4.17646 181.71488,100.67538 -0.41351,35.92116 -15.72769,67.14414 -23.82137,101.30313 M 641.12256,265.99942 c -135.94214,18.50806 -268.31617,114.60215 -348.87017,222.19602 -25.80129,34.46213 -57.57363,85.98115 -47.89117,131.09816 3.81952,17.79776 19.60531,48.01123 41.96749,46.05575 12.2725,-1.07294 20.49934,-19.69484 27.37306,-28.17871 20.03462,-24.72821 42.56691,-46.37326 65.25799,-68.5286 57.71991,-56.35726 130.60594,-102.99714 205.55947,-132.73741 23.83777,-9.45844 49.2002,-17.50661 74.47808,-21.94623 10.89108,-1.91271 30.58546,-0.0142 38.82958,-8.00741 25.88918,-25.10248 38.10477,-98.74408 11.17857,-125.68402 -17.18776,-17.19649 -45.38009,-17.33126 -67.8829,-14.26755 M 352.14765,672.92468 C 466.07497,658.20994 598.79191,566.68382 658.99731,470.31839 546.67901,496.07118 417.47803,577.36851 352.14765,672.92468 m -29.79122,59.59008 c 0,79.34275 72.77967,85.55143 137.03964,74.72436 109.88288,-18.51403 217.39254,-95.41375 277.46062,-187.94552 18.68475,-28.78283 72.22375,-142.64556 -3.26423,-145.67618 -14.08976,-0.56573 -23.32057,19.96507 -30.60961,29.47552 -23.20527,30.27731 -48.06873,60.29531 -76.75589,85.5549 -83.01149,73.09317 -189.65811,141.5088 -303.87053,143.86692"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header>
+    <div class="brandrow">
+      <svg><use href="#logo-exa"/></svg>
+      <div class="name">exa<span>energia</span></div>
+      <div class="tag">Calculadora</div>
+    </div>
+  </header>
+
+  <!-- PLANO -->
+  <section>
+    <div class="seg" id="segPlano">
+      <button data-plano="direto" class="on">Plano Direto<small id="segDiretoSub">15% de desconto</small></button>
+      <button data-plano="fixo">Plano Fixo<small id="segFixoSub">preço travado 12 meses</small></button>
+    </div>
+  </section>
+
+  <!-- ENTRADA -->
+  <section>
+    <div class="card">
+      <div class="lbl">
+        <span id="lblEntrada">Consumo médio da conta</span>
+        <span class="modetog">
+          <button id="modeKwh" class="on">kWh</button>
+          <button id="modeReais">R$</button>
+        </span>
+      </div>
+      <div class="bigin">
+        <input id="valorIn" type="number" inputmode="decimal" min="0" step="1" value="240">
+        <span class="unit" id="unitIn">kWh/mês</span>
+      </div>
+      <div class="conv" id="convLine"></div>
+      <input id="slider" type="range" min="30" max="3000" step="10" value="240">
+      <div class="range-ends"><span>30</span><span>3.000 kWh</span></div>
+      <div class="chips" id="chipsLig">
+        <button class="chip" data-min="30">Monofásico<small>mín. 30 kWh</small></button>
+        <button class="chip on" data-min="50">Bifásico<small>mín. 50 kWh</small></button>
+        <button class="chip" data-min="100">Trifásico<small>mín. 100 kWh</small></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section>
+    <div class="hero-res">
+      <div class="k">Economia por mês</div>
+      <div class="big num" id="econMes">R$ 0</div>
+      <span class="pct" id="econPct">0% da conta</span>
+    </div>
+    <div class="grid2">
+      <div class="mini"><div class="k">Conta hoje</div><div class="v" id="contaHoje">R$ 0</div></div>
+      <div class="mini"><div class="k">Com a Exa</div><div class="v gr" id="comExa">R$ 0</div></div>
+      <div class="mini"><div class="k">Economia por ano</div><div class="v gr" id="econAno">R$ 0</div></div>
+      <div class="mini"><div class="k">Em 5 anos</div><div class="v gr" id="econ5">R$ 0</div></div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <div class="bars">
+        <div class="bcol"><div class="bar a" id="barA" style="height:92%"><span class="tag" id="barATag"></span></div><div class="blbl">Hoje</div></div>
+        <div class="bcol"><div class="bar b" id="barB" style="height:70%"><span class="tag" id="barBTag"></span></div><div class="blbl">Com a Exa</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABELA -->
+  <section>
+    <details id="detTbl">
+      <summary>Tabela por faixa de consumo <span class="arrow">▼</span></summary>
+      <div class="dbody">
+        <div class="stepseg" id="stepSeg">
+          <button data-step="50" class="on">Passo 50</button>
+          <button data-step="100">Passo 100</button>
+          <button data-step="250">Passo 250</button>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Faixa (kWh)</th><th>Conta hoje</th><th>Com a Exa</th><th>Econ./mês</th><th>Econ./ano</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- AJUSTES -->
+    <details>
+      <summary>Ajustes <span class="arrow">▼</span></summary>
+      <div class="dbody adj">
+        <div class="row">
+          <label>Tarifa da distribuidora<small>R$ por kWh (CEMIG)</small></label>
+          <div class="ip"><span>R$</span><input id="ajTarifa" type="number" inputmode="decimal" step="0.0001"></div>
+        </div>
+        <div class="row">
+          <label>Desconto · Plano Direto<small>% sobre a energia compensável</small></label>
+          <div class="ip"><input id="ajDescD" type="number" inputmode="decimal" step="0.5"><span>%</span></div>
+        </div>
+        <div class="row">
+          <label>Desconto · Plano Fixo<small>% sobre a energia compensável</small></label>
+          <div class="ip"><input id="ajDescF" type="number" inputmode="decimal" step="0.5"><span>%</span></div>
+        </div>
+        <div class="row">
+          <label>Corretagem<small>% sobre o valor Exa</small></label>
+          <div class="ip"><input id="ajCorr" type="number" inputmode="decimal" step="0.1"><span>%</span></div>
+        </div>
+        <button class="resetbtn" id="btnReset">Restaurar padrão</button>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    Valores da parte de energia da conta. CIP, taxas e demais cobranças da distribuidora seguem inalteradas.
+    O desconto vale para o consumo acima do mínimo da ligação. Simulação — a proposta final considera a conta real.
+  </footer>
+
+</div>
+
+<script>
+/* ================= modelo (da planilha Exa_Calculadora_Comerica.xlsx) =================
+   ded          = max(0, consumo − mínimo da ligação)
+   conta hoje   = tarifa × consumo
+   fator        = (1 − desconto) × (1 + corretagem)
+   com a Exa    = tarifa × mínimo  +  tarifa × ded × fator
+   economia     = tarifa × ded × (1 − fator)
+======================================================================================== */
+const DEFAULTS = { tarifa:1.1762, descD:15, descF:10, corr:1.5 };
+const LS_KEY = 'exa-calc-v1';
+
+const $ = id => document.getElementById(id);
+const state = {
+  plano:'direto', cmin:50, modo:'kwh', kwh:240, step:50,
+  ...DEFAULTS
+};
+
+/* persistência */
+try{
+  const saved = JSON.parse(localStorage.getItem(LS_KEY)||'{}');
+  ['tarifa','descD','descF','corr','cmin','plano'].forEach(k=>{ if(saved[k]!=null) state[k]=saved[k]; });
+}catch(e){}
+function persist(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({
+    tarifa:state.tarifa, descD:state.descD, descF:state.descF, corr:state.corr, cmin:state.cmin, plano:state.plano
+  })); }catch(e){}
+}
+
+const brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const fmt1 = v => v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+
+function desconto(){ return state.plano==='direto' ? state.descD : state.descF; }
+function fator(){ return (1 - desconto()/100) * (1 + state.corr/100); }
+
+function calc(kwh){
+  const t = state.tarifa, cm = state.cmin;
+  const ded = Math.max(0, kwh - cm);
+  const conta = t * kwh;
+  const comExa = t * Math.min(kwh, cm) + t * ded * fator();
+  const econ = conta - comExa;
+  const pct = conta > 0 ? econ / conta * 100 : 0;
+  return { conta, comExa, econ, pct, ano: econ*12 };
+}
+
+/* ---------- render ---------- */
+function render(){
+  const r = calc(state.kwh);
+  $('econMes').textContent = brl(r.econ);
+  $('econPct').textContent = fmt1(r.pct) + '% da conta';
+  $('contaHoje').textContent = brl(r.conta);
+  $('comExa').textContent = brl(r.comExa);
+  $('econAno').textContent = brl(r.ano);
+  $('econ5').textContent = brl(r.ano*5);
+  /* barras */
+  const max = Math.max(r.conta, 1);
+  $('barA').style.height = '92%';
+  $('barB').style.height = Math.max(10, r.comExa/max*92) + '%';
+  $('barATag').textContent = brl(r.conta);
+  $('barBTag').textContent = brl(r.comExa);
+  /* conversão */
+  if(state.modo==='kwh'){
+    $('convLine').textContent = '≈ ' + brl(r.conta) + ' de conta hoje';
+  } else {
+    $('convLine').textContent = '≈ ' + Math.round(state.kwh).toLocaleString('pt-BR') + ' kWh/mês na tarifa atual';
+  }
+  buildTable();
+}
+
+/* ---------- tabela ---------- */
+function buildTable(){
+  const tb = $('tbody');
+  let html = '';
+  let lo = 100;
+  const LIMIT = 3000;
+  while(lo < LIMIT){
+    const hi = Math.min(LIMIT, lo + state.step);
+    const r = calc(hi);
+    const cur = state.kwh > lo && state.kwh <= hi;
+    html += `<tr${cur?' class="cur"':''}><td>${lo.toLocaleString('pt-BR')}–${hi.toLocaleString('pt-BR')}</td>`+
+      `<td>${brl(r.conta)}</td><td class="gr">${brl(r.comExa)}</td>`+
+      `<td>${brl(r.econ)}</td><td class="gr">${brl(r.ano)}</td></tr>`;
+    lo = hi;
+  }
+  tb.innerHTML = html;
+}
+
+/* ---------- entrada ---------- */
+function setKwh(v, fromSlider){
+  state.kwh = Math.max(0, v||0);
+  if(!fromSlider) $('slider').value = Math.min(3000, Math.max(30, state.kwh));
+  render();
+}
+function syncInput(){
+  /* atualiza o campo grande conforme o modo */
+  if(state.modo==='kwh'){
+    $('valorIn').value = Math.round(state.kwh);
+    $('unitIn').textContent = 'kWh/mês';
+    $('lblEntrada').textContent = 'Consumo médio da conta';
+  } else {
+    $('valorIn').value = Math.round(state.kwh * state.tarifa);
+    $('unitIn').textContent = 'R$/mês';
+    $('lblEntrada').textContent = 'Valor médio da conta';
+  }
+}
+
+$('valorIn').addEventListener('input', e=>{
+  const v = +e.target.value || 0;
+  if(state.modo==='kwh') setKwh(v);
+  else setKwh(state.tarifa>0 ? v/state.tarifa : 0);
+});
+$('slider').addEventListener('input', e=>{
+  setKwh(+e.target.value, true);
+  syncInput();
+});
+
+$('modeKwh').addEventListener('click', ()=>{ state.modo='kwh'; toggleMode(); });
+$('modeReais').addEventListener('click', ()=>{ state.modo='reais'; toggleMode(); });
+function toggleMode(){
+  $('modeKwh').classList.toggle('on', state.modo==='kwh');
+  $('modeReais').classList.toggle('on', state.modo==='reais');
+  syncInput(); render();
+}
+
+/* ligação */
+document.querySelectorAll('#chipsLig .chip').forEach(c=>c.addEventListener('click', ()=>{
+  state.cmin = +c.dataset.min;
+  document.querySelectorAll('#chipsLig .chip').forEach(x=>x.classList.toggle('on', x===c));
+  persist(); render();
+}));
+
+/* plano */
+document.querySelectorAll('#segPlano button').forEach(b=>b.addEventListener('click', ()=>{
+  state.plano = b.dataset.plano;
+  document.querySelectorAll('#segPlano button').forEach(x=>x.classList.toggle('on', x===b));
+  persist(); render();
+}));
+
+/* passo tabela */
+document.querySelectorAll('#stepSeg button').forEach(b=>b.addEventListener('click', ()=>{
+  state.step = +b.dataset.step;
+  document.querySelectorAll('#stepSeg button').forEach(x=>x.classList.toggle('on', x===b));
+  buildTable();
+}));
+
+/* ---------- ajustes ---------- */
+function syncAdjInputs(){
+  $('ajTarifa').value = state.tarifa;
+  $('ajDescD').value = state.descD;
+  $('ajDescF').value = state.descF;
+  $('ajCorr').value = state.corr;
+  $('segDiretoSub').textContent = state.descD.toLocaleString('pt-BR') + '% de desconto';
+}
+$('ajTarifa').addEventListener('input', e=>{ state.tarifa = +e.target.value||0; persist(); syncInput(); render(); });
+$('ajDescD').addEventListener('input', e=>{ state.descD = +e.target.value||0; persist(); syncAdjInputs(); render(); });
+$('ajDescF').addEventListener('input', e=>{ state.descF = +e.target.value||0; persist(); render(); });
+$('ajCorr').addEventListener('input', e=>{ state.corr = +e.target.value||0; persist(); render(); });
+$('btnReset').addEventListener('click', ()=>{
+  Object.assign(state, DEFAULTS);
+  persist(); syncAdjInputs(); syncInput(); render();
+});
+
+/* ---------- init ---------- */
+document.querySelectorAll('#chipsLig .chip').forEach(c=>c.classList.toggle('on', +c.dataset.min===state.cmin));
+document.querySelectorAll('#segPlano button').forEach(b=>b.classList.toggle('on', b.dataset.plano===state.plano));
+syncAdjInputs();
+syncInput();
+render();
+
+/* ---------- PWA ---------- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
